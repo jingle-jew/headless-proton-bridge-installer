@@ -1,0 +1,40 @@
+[Unit]
+Description=Headless Proton Mail Bridge
+Documentation=https://github.com/ProtonMail/proton-bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=proton-bridge
+Group=proton-bridge
+Environment=HOME=/var/lib/proton-bridge
+Environment=GNUPGHOME=/var/lib/proton-bridge/.gnupg
+Environment=PASSWORD_STORE_DIR=/var/lib/proton-bridge/.password-store
+Environment=XDG_CONFIG_HOME=/var/lib/proton-bridge/.config
+Environment=XDG_CACHE_HOME=/var/lib/proton-bridge/.cache
+Environment=XDG_DATA_HOME=/var/lib/proton-bridge/.local/share
+ExecStart=/usr/local/bin/proton-bridge --noninteractive
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/proton-bridge
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=proton-bridge
+
+[Install]
+WantedBy=multi-user.target
